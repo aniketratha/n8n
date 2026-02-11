@@ -1,0 +1,3303 @@
+{
+  "name": "Anfx +1 trial inbound",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49e84342-77ba-4dbf-b3b6-9eef4c2cea6d",
+              "name": "message",
+              "value": "=Hey Pratham! {{$json.name}} has requested a call. \nPhone: {{$json.phone}} | Email: {{$json.email || $json.Email}}. \nSchedule within 30 minutes. \nNotes: {{$json.final_notes}}\n",
+              "type": "string"
+            },
+            {
+              "id": "8391cf12-737b-4eb0-b481-420eca90c200",
+              "name": "final_status",
+              "value": "={{$json.final_status}}",
+              "type": "string"
+            },
+            {
+              "id": "1b708903-28a4-4404-b691-46cae325ac3f",
+              "name": "final_notes",
+              "value": "={{$json.final_notes}}",
+              "type": "string"
+            },
+            {
+              "id": "523fa24b-794d-4343-976a-e146205552ab",
+              "name": "rowNumber",
+              "value": "={{$json.rowNumber}}",
+              "type": "string"
+            },
+            {
+              "id": "acd8835c-f618-4015-aeda-d3e07a71d733",
+              "name": "Column 1",
+              "value": "={{$json.resume_url}}",
+              "type": "string"
+            },
+            {
+              "id": "ee4bed7f-d9fd-4276-a6e8-263fd3ad105d",
+              "name": "email",
+              "value": "={{$json.Email}}",
+              "type": "string"
+            },
+            {
+              "id": "b715e0ba-9da2-4c46-8824-3a1f05a7cff7",
+              "name": "name",
+              "value": "={{$json.name}}",
+              "type": "string"
+            },
+            {
+              "id": "d277e7c1-bab2-4259-ae5a-bd0a28182cc7",
+              "name": "phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5824,
+        576
+      ],
+      "id": "1078ea6f-e0a9-44e7-b59c-c8d7c35e4d01",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0AB820BLAX",
+          "mode": "list",
+          "cachedResultName": "aisdr-analyticsfox"
+        },
+        "text": "={{$node[\"Edit Fields2\"].json[\"message\"]}}\n",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        6208,
+        576
+      ],
+      "id": "80fa1906-8cf4-406f-a927-a1ee364e181b",
+      "name": "Send a message",
+      "webhookId": "bbb5dd34-21e2-4b64-b69f-c29a1cf96f0e",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "NOjzKE6003Sfidhu",
+          "name": "aniket PD slack"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01990137-0eb9-4b69-abc6-f3d647ed9038",
+              "name": "to_email",
+              "value": "={{$json[\"Email\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "0b6ac031-0aaa-4104-bfdb-a868e0ac3292",
+              "name": "client_name",
+              "value": "={{$json[\"name\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "3f4b99a7-ad80-4e55-bd66-2cff2f6fa6a2",
+              "name": "calendly_link",
+              "value": "https://calendly.com/pratham-s-prospectoo/30min",
+              "type": "string"
+            },
+            {
+              "id": "325e8f3b-4121-41fd-bd6d-d9e9f7532b0f",
+              "name": "Column 1",
+              "value": "={{$json.resume_url}}",
+              "type": "string"
+            },
+            {
+              "id": "7265b83a-9035-487f-995d-d5170f494297",
+              "name": "phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5824,
+        800
+      ],
+      "id": "42c6c490-93e7-4608-ae0f-f6f89f141c39",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c81f96bf-d258-4f2c-a34b-29e5c7d50a4a",
+              "name": "final_status",
+              "value": "={{$json[\"final_status\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "22655b45-56e3-4e60-8e23-cb770245290c",
+              "name": "final_notes",
+              "value": "={{$json[\"final_notes\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "722b6c18-6299-43b1-aa92-d5a80e03d262",
+              "name": "Column 1",
+              "value": "={{$json['resume_url']}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6112,
+        1152
+      ],
+      "id": "31e76836-2fc3-4e9d-a14b-9b4b3a53eebb",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c81f96bf-d258-4f2c-a34b-29e5c7d50a4a",
+              "name": "final_status",
+              "value": "={{$json[\"final_status\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "22655b45-56e3-4e60-8e23-cb770245290c",
+              "name": "final_notes",
+              "value": "={{ $json.final_notes }}",
+              "type": "string"
+            },
+            {
+              "id": "66e7a5a7-0db9-41be-9fde-fabd9842008d",
+              "name": "Column 1",
+              "value": "={{$json['resume_url']}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6112,
+        1344
+      ],
+      "id": "3f5655ca-3259-4731-bd1d-e41fd879003b",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 1088,
+        "width": 3424,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3568,
+        496
+      ],
+      "typeVersion": 1,
+      "id": "73bc44f5-0a8e-443c-8f99-25aa0a146f90",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "22f892f0-acd3-40f6-94cd-4f994f959c04",
+              "name": "final_status",
+              "value": "={{$node[\"Edit Fields2\"].json.final_status}}",
+              "type": "string"
+            },
+            {
+              "id": "194b49c2-8ff3-4d59-8b27-adb494709e9e",
+              "name": "final_notes",
+              "value": "={{$node[\"Edit Fields2\"].json.final_notes}}",
+              "type": "string"
+            },
+            {
+              "id": "d7a39885-026e-455e-958d-3532cc33f437",
+              "name": "rowNumber",
+              "value": "={{$node[\"Edit Fields2\"].json.rowNumber}}",
+              "type": "string"
+            },
+            {
+              "id": "53453edb-3760-4428-9183-b23e78f5abad",
+              "name": "Column 1",
+              "value": "={{$node[\"Edit Fields2\"].json[\"Column 1\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "d2087673-7785-457f-9c77-99e57b76483f",
+              "name": "name",
+              "value": "={{$node[\"Edit Fields2\"].json.name}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6400,
+        576
+      ],
+      "id": "46c3f8a2-f1d3-4d24-bcfb-a5de2ce9c650",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1c2d025b-6834-4856-8e20-11fb1778d6e3",
+              "name": "Column 1",
+              "value": "={{$node[\"Edit Fields3\"].json[\"Column 1\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6416,
+        800
+      ],
+      "id": "7723e0b4-bdcc-4911-b95d-f60135369b80",
+      "name": "Edit Fields7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7db6eb75-93cc-4a1e-b352-10759d7efaab",
+              "name": "Column 1",
+              "value": "={{$node[\"Edit Fields9\"].json[\"Column 1\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6416,
+        976
+      ],
+      "id": "7746f9ee-e624-4e08-915e-e233f6c4fa0b",
+      "name": "Edit Fields8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1221d4c4-78d5-4dc7-89b6-5a517c0fafd3",
+              "name": "Column 1",
+              "value": "={{$json.resume_url}}",
+              "type": "string"
+            },
+            {
+              "id": "84c5406e-fd40-4ba2-aac2-6f671d0e0bd1",
+              "name": "to_email",
+              "value": "={{$json[\"Email\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "a853d281-587f-4a7e-9c3f-58021089da9e",
+              "name": "client_name",
+              "value": "={{$json.name}}",
+              "type": "string"
+            },
+            {
+              "id": "f715e495-8439-43de-941d-a854944aa0fd",
+              "name": "phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5824,
+        976
+      ],
+      "id": "b68f01ea-4981-4a62-a3f7-aaf965dc62b2",
+      "name": "Edit Fields9"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        4224,
+        1008
+      ],
+      "id": "e5b824eb-d120-4f0c-ba0e-7f53dbe42749",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "CYp7vkk1P4MokDVA",
+          "name": "hello ID Sunil"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Anfx-plusone",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        3632,
+        960
+      ],
+      "id": "5c19d02a-b4ce-46aa-b78d-28e722909b14",
+      "name": "Retell Webhook In",
+      "webhookId": "24d57b1f-b4aa-4b5a-8d42-4c3e0c9cda44"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "310d9abd-729c-4fe8-9332-b4a4b0ae7d2e",
+              "leftValue": "={{ ($json.body?.event ?? $json.event ?? '') === 'call_analyzed' }}",
+              "rightValue": "call_ended",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3824,
+        960
+      ],
+      "id": "be1d0c34-54ca-4324-90b5-6cd0a01d4707",
+      "name": "Gate: Only call_analyzed"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        4048,
+        832
+      ],
+      "id": "a8db3794-4033-4ce7-9613-71860bb5adb1",
+      "name": "ACK Retell 200 OK"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ignored: true, event: $json.body?.event ?? $json.event ?? '' }) }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        4064,
+        1088
+      ],
+      "id": "4ec3e41d-345a-423a-ba47-265276cca957",
+      "name": "ACK Retell Ignored Event"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a strict classifier for sales call transcripts.  \nAlways output a valid JSON object only — no extra commentary, no markdown.\n\nAnalyze the following call transcript and classify the prospect's response into one of these five categories:\n\n1. Interested in Call – wants a call immediately  \n2. Interested in Demo – wants to schedule a demo  \n3. Follow-Up – wants learning material via email  \n4. Not Interested – clearly not interested or rejected  \n5. Not Connected – the call_status was \"not_connected\" or the call never reached the prospect  \n\nRules:\n- If call_status is \"not_connected\", output \"Not Connected\" regardless of transcript.  \n- If the user agrees to an immediate call → \"Interested in Call\".  \n- If the user agrees to a demo or scheduling → \"Interested in Demo\".  \n- If the user only asks for material/info via email → \"Follow-Up\".  \n- If the user rejects, hangs up, or shows no interest → \"Not Interested\".  \n- If the transcript contains an email address provided by the prospect, extract it and include it as \"provided_email\". If no email is given, set it to \"\".\n\nOutput ONLY JSON in this format:\n{\n  \"final_status\": \"<exact category name>\",\n  \"final_notes\": \"<brief reason based on transcript>\",\n  \"provided_email\": \"<email address if mentioned, else empty string>\"\n  \"recording_URL\": \"<{{ $json.body.call.recording_url }}>\"\n}\n\nTranscript:\n{{ $json.transcript_with_tool_calls || $json.body?.call?.transcript || $json.transcript || \"No transcript available\" }}\n\nCall Status:\n{{ $json.call_status || $json.body?.call?.call_status || \"unknown\" }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        4224,
+        832
+      ],
+      "id": "5e4d7e24-f31e-46fe-984e-782c58a81644",
+      "name": "AI Classifier: Outcome"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get AI Agent output (AI Agent returns JSON as a STRING in $json.output)\nlet aiOutput = $json.output;\n\nif (typeof aiOutput === 'string') {\n  try {\n    aiOutput = JSON.parse(aiOutput.trim());\n  } catch (e) {\n    aiOutput = {};\n  }\n} else if (!aiOutput || typeof aiOutput !== 'object') {\n  aiOutput = {};\n}\n\n// AI fields\nconst final_status = aiOutput.final_status || 'Not Interested';\nconst final_notes = aiOutput.final_notes || 'Prospect not interested in further engagement.';\nconst provided_email = aiOutput.provided_email || '';\nconst recording_URL = aiOutput.recording_URL || ''; // ✅ FIX ADDED\n\n// Get webhook data from \"Retell Webhook In\"\nconst webhookData = $item(0).$node[\"Retell Webhook In\"].json;\nconst call = webhookData.body?.call || {};\nconst vars = call.retell_llm_dynamic_variables || {};\n\n// Map fields\nconst call_id = call.call_id || '';\nconst name = vars.name || '';\nconst email = vars.email || '';\nconst rowNumber = vars.rowNumber || vars.row_number || '';\nconst resume_url = call.resume_url || '';\n\n// Return everything\nreturn {\n  call_id,\n  name,\n  email,\n  final_status,\n  final_notes,\n  provided_email,\n  rowNumber,\n  resume_url,\n  recording_URL\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4416,
+        1104
+      ],
+      "id": "8e254067-d257-48d3-986f-1dcf19143f64",
+      "name": "Parse Classifier + Pull Webhook Vars"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f9f1476-9733-4952-9561-0c893edcd2cc",
+              "name": "call_id",
+              "value": "={{$json.call_id}}",
+              "type": "string"
+            },
+            {
+              "id": "50a34052-4921-4fbf-9fa6-3f319193ab15",
+              "name": "disconnection_reason",
+              "value": "={{$json.body?.call?.disconnection_reason || $json.call?.disconnection_reason || ''}}",
+              "type": "string"
+            },
+            {
+              "id": "db184559-6563-45cc-96c6-efcfc4485a7b",
+              "name": "rowNumber",
+              "value": "={{$json.rowNumber}}",
+              "type": "string"
+            },
+            {
+              "id": "c47013a0-b48b-46ab-956d-3cccd29d1b72",
+              "name": "lead_name",
+              "value": "={{$json.name}}",
+              "type": "string"
+            },
+            {
+              "id": "cde732cc-6e2f-4ce6-bf9e-07931e44aa72",
+              "name": "lead_company",
+              "value": "={{$json.body?.call?.retell_llm_dynamic_variables?.company || ''}}",
+              "type": "string"
+            },
+            {
+              "id": "6d35434e-4fe9-4525-98e9-79d829870b2c",
+              "name": "call_status",
+              "value": "={{$json.final_status}}",
+              "type": "string"
+            },
+            {
+              "id": "07b5ee37-67bc-4f9f-ad90-9aa080113370",
+              "name": "transcript",
+              "value": "={{$json.body.call.transcript || ''}}",
+              "type": "string"
+            },
+            {
+              "id": "7c710044-ac48-4372-b294-e55210889708",
+              "name": "provided_email",
+              "value": "={{$json.provided_email}}",
+              "type": "string"
+            },
+            {
+              "id": "2aef0e8c-b234-49a7-8a04-0693e4e7db1a",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4576,
+        848
+      ],
+      "id": "2825e450-c39d-4ce8-ac59-154f950d3935",
+      "name": "Normalize Call Context"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ba11c1ef-3019-4ba5-8694-1a0772359e54",
+              "leftValue": "={{ !!$json.call_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4608,
+        1104
+      ],
+      "id": "d0d098cc-6a90-48b9-b30a-1849303a6d44",
+      "name": "Gate: Has call_id",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.retellai.com/v2/get-call/' + encodeURIComponent($json.call_id) }}\n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer key_ed2905d3a25b2093d1bf96a82a53"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4800,
+        832
+      ],
+      "id": "863c3b11-6c1a-4c21-8077-160e304d1baf",
+      "name": "Retell API: Get Call Details"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Get AI Agent output explicitly\nlet aiOutput = $item(0).$node[\"AI Classifier: Outcome\"].json.output || {};\n\nif (typeof aiOutput === 'string') {\n  try {\n    aiOutput = JSON.parse(aiOutput.trim());\n  } catch (e) {\n    aiOutput = {};\n  }\n} else if (!aiOutput || typeof aiOutput !== 'object') {\n  aiOutput = {};\n}\n\nconst final_status = aiOutput.final_status || 'Not Interested';\nconst final_notes = aiOutput.final_notes || 'Prospect did not clearly engage or intent was unclear.';\nconst provided_email = aiOutput.provided_email || ''; // <-- add this\n\n// Get Retell response (from HTTP Request node)\nconst vars = $json.retell_llm_dynamic_variables || {};\nconst name = vars.name || '';\nconst email = vars.email || '';\nconst row_number = vars.rowNumber || vars.row_number || '';\nconst resume_url = $json.resume_url || $json.metadata?.resume_url || $json.body?.resume_url || '';\n\n// Decide which phone number to use (prospect’s number = to_number)\n// Remove leading \"+\" if present\nlet phone = $json.to_number || $json.from_number || '';\nif (phone.startsWith('+')) {\n  phone = phone.substring(1);\n}\n\n// Return unified object\nreturn {\n  call_id: $json.call_id || '',\n  name,\n  email,\n  phone,\n  final_status,\n  final_notes,\n  provided_email, // <-- include in output\n  rowNumber: row_number,\n  resume_url\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4832,
+        1088
+      ],
+      "id": "8a213168-e60e-470f-9393-50bb0f8ac567",
+      "name": "Merge Retell Data + AI Outcome"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0",
+          "mode": "list",
+          "cachedResultName": "prospect list for updated prompt",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1812191114,
+          "mode": "list",
+          "cachedResultName": "Anfx +1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit#gid=1812191114"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ $('Merge Retell Data + AI Outcome').item.json.final_status }}",
+            "Notes": "={{ $('Merge Retell Data + AI Outcome').item.json.final_notes }}",
+            "row_number": "={{ $json.row_number }}",
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Phone Number": "={{ $json['Phone Number'] }}",
+            "provided email": "={{ $json['provided email'] }}",
+            "Call_Completed": "Yes",
+            "Recording URL": "={{ $('Retell API: Get Call Details').item.json.recording_url }}",
+            "Resume URL": "={{ $json['Resume URL'] }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Resume URL",
+              "displayName": "Resume URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "provided email",
+              "displayName": "provided email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Call_Completed",
+              "displayName": "Call_Completed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recording URL",
+              "displayName": "Recording URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5280,
+        816
+      ],
+      "id": "77bdc10b-24ad-463f-a564-1d9fc274f853",
+      "name": "Update Lead Row (Final Call Outcome)",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "r2HOEmkPb0LXamut",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6706995d-6293-417b-aaa2-41aa5d5c6b35",
+              "name": "final_status",
+              "value": "={{ $json.Status }}",
+              "type": "string"
+            },
+            {
+              "id": "fc8cc672-31f7-4318-b3fa-804687d25610",
+              "name": "final_notes",
+              "value": "={{ $json.Notes }}",
+              "type": "string"
+            },
+            {
+              "id": "29ae5e7e-e6fd-4b34-98d8-692cf8baca73",
+              "name": "rowNumber",
+              "value": "={{ $json.row_number }}",
+              "type": "string"
+            },
+            {
+              "id": "df8669aa-bdbc-49bb-a1e7-032f2d849ff6",
+              "name": "resume_url",
+              "value": "={{ $json['Resume URL'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f6eebb5b-eddf-4e3d-b90f-92b66d930e30",
+              "name": "name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "e0d84dcb-eb6e-4e8b-b108-06beddb54d76",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "64f5fa4c-d0d4-4a03-9f2c-aa9e7eac7681",
+              "name": "phone",
+              "value": "={{ $json['Phone Number'] }}",
+              "type": "string"
+            },
+            {
+              "id": "6cd25032-cf60-49e2-8844-514b16fad2f2",
+              "name": "Column 1",
+              "value": "={{ $json['Resume URL'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5296,
+        1056
+      ],
+      "id": "1ee360d6-df50-490e-96b7-a5f7bedfd613",
+      "name": "Prepare Notification Payload"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json[\"final_status\"]}}",
+                    "rightValue": "Interested in Call",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0a058a82-affd-47cf-ac32-8187c01bbfb6"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Call_Followup"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7a1bbda3-635c-4180-bc2c-6817d75edef9",
+                    "leftValue": "={{$json[\"final_status\"]}}",
+                    "rightValue": "Interested in Demo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Demo_Flow"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "714bc525-6608-472b-a924-a68aae8ff75a",
+                    "leftValue": "={{$json[\"final_status\"]}}",
+                    "rightValue": "Follow-Up",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Email_Followup"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "11310abf-b9f5-40f3-b8c6-add5b1cbaa91",
+                    "leftValue": "={{$json[\"final_status\"]}}",
+                    "rightValue": "Not Interested",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "End_NotInterested"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df08bb51-8873-48f5-ac2a-ae35c02cff3d",
+                    "leftValue": "={{$json[\"final_status\"]}}",
+                    "rightValue": "Not Connected",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "End_NotConnected"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        5472,
+        896
+      ],
+      "id": "6ebb9dee-554b-4c1d-a741-9c80045bdf4b",
+      "name": "Route by Call Outcome"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$json[\"Column 1\"]}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6784,
+        992
+      ],
+      "id": "9aed762a-1716-48cf-b0eb-46f42e8b983f",
+      "name": "Notify Outbound Flow (Resume/Unblock)"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0",
+          "mode": "list",
+          "cachedResultName": "prospect list for updated prompt",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1812191114,
+          "mode": "list",
+          "cachedResultName": "Anfx +1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit#gid=1812191114"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5024,
+        832
+      ],
+      "id": "3e6df341-7961-4825-ae2c-aff1b232df7a",
+      "name": "Fetch Row for Dedupe",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQBPvtwtisO3HDDB",
+          "name": "aniket pixelo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "52bbc3ab-4d7b-40f2-9d60-52eec511fb65",
+              "leftValue": "={{ ($json[\"Call_Completed\"] || \"\").toString().trim().toLowerCase() === \"yes\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5040,
+        1072
+      ],
+      "id": "e1b255eb-055c-4909-8675-89f63fa79912",
+      "name": "Gate: Skip if Already Completed"
+    },
+    {
+      "parameters": {
+        "toRecipients": "={{ $json.email }}",
+        "subject": "Quick Update on Our Next Call!",
+        "bodyContent": "=Hey {{$json.name}},\n\nI’m the AI SDR from ezExtract.ai who had the pleasure of speaking with you earlier.\n\nJust a quick reminder that our sales representative will reach out to you in the next 30 minutes — right on schedule! \n\nWe’re looking forward to diving into the next steps and making this a valuable conversation.\n\nChat soon!\nezExtract.ai team.\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        5984,
+        576
+      ],
+      "id": "99440cdb-f0c1-4a6c-9606-e07e2cedc987",
+      "name": "Send a message4",
+      "webhookId": "6c02b90b-55b9-46cf-a39e-465207bcdedb",
+      "alwaysOutputData": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "9WuvATEthIpjtyTI",
+          "name": "ezExtract.ai connection"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "toRecipients": "={{$json[\"to_email\"]}}",
+        "subject": "Schedule your demo",
+        "bodyContent": "=Hi {{$json[\"client_name\"]}},  \n\nThank you for your interest in a demo.  \nYou can book a time that works for you here:  \n{{$json[\"calendly_link\"]}}  \n\nBest,  \nezExtract.ai Team",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        6016,
+        800
+      ],
+      "id": "1939ab02-617c-43bc-8826-a4a8bf5df46f",
+      "name": "Send a message5",
+      "webhookId": "6c02b90b-55b9-46cf-a39e-465207bcdedb",
+      "alwaysOutputData": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "9WuvATEthIpjtyTI",
+          "name": "ezExtract.ai connection"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "toRecipients": "={{$json[\"to_email\"]}}",
+        "subject": "Your Learning Materials for ezExtract.ai",
+        "bodyContent": "=Hi {{$json[\"client_name\"]}},\n\nAs requested, here is the brochure of ezExtract.ai for your reference. \n\nezExtract.ai helps your team reduce manual data entry errors, and speed up workflows. This brochure highlights its key features, benefits, and how it can support your business goals.\n\nYou can download it here: https://drive.google.com/uc?export=download&confirm=t&id=1o6Z_ubqfI6z_IgRkMxlQJDlrkcTTDGlL\n\nPlease feel free to reach out if you have any questions or need further assistance.\n\nWarm regards,  \nezExtract.ai Team",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        6000,
+        976
+      ],
+      "id": "3cc076fb-0279-48e9-89ac-f1d8dbd3baa2",
+      "name": "Send a message6",
+      "webhookId": "6c02b90b-55b9-46cf-a39e-465207bcdedb",
+      "alwaysOutputData": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "9WuvATEthIpjtyTI",
+          "name": "ezExtract.ai connection"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0AB820BLAX",
+          "mode": "list",
+          "cachedResultName": "aisdr-analyticsfox"
+        },
+        "text": "=Hello team, \n\n{{$json[\"client_name\"]}} requested for a demo for ezExtract.ai\n\nPhone number- {{$json.phone}}\n\nThanks",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        6224,
+        800
+      ],
+      "id": "08bf9e82-dd3a-45af-8160-ed9b3b9c88da",
+      "name": "Send a message1",
+      "webhookId": "bbb5dd34-21e2-4b64-b69f-c29a1cf96f0e",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "NOjzKE6003Sfidhu",
+          "name": "aniket PD slack"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0AB820BLAX",
+          "mode": "list",
+          "cachedResultName": "aisdr-analyticsfox"
+        },
+        "text": "=Hello team, \n\n{{ $('Edit Fields9').item.json.client_name }} requested details via email.\n\nPhone number- {{ $('Edit Fields9').item.json.phone }}\n\nthanks",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        6176,
+        976
+      ],
+      "id": "a42feb22-a978-4946-97c4-f8bd5f9d2f52",
+      "name": "Send a message2",
+      "webhookId": "bbb5dd34-21e2-4b64-b69f-c29a1cf96f0e",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "NOjzKE6003Sfidhu",
+          "name": "aniket PD slack"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Retell Webhook In": [
+      {
+        "json": {
+          "headers": {
+            "host": "prathamprospectoo.app.n8n.cloud",
+            "user-agent": "axios/1.13.2",
+            "content-length": "21223",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "100.20.5.228",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "9c80ef98503fef5f-PDX",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "100.20.5.228, 172.68.175.30",
+            "x-forwarded-host": "prathamprospectoo.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-19-6d7b847dcf-6s876",
+            "x-is-trusted": "yes",
+            "x-real-ip": "100.20.5.228",
+            "x-retell-signature": "v=1770111302317,d=ff1ac12646273f3cfcb1625c36f977f6b0a91a7c4b3faab371416e5ebc5e44f8"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "event": "call_analyzed",
+            "call": {
+              "call_id": "call_475be7dc98daa3b9a01bb2a5cd1",
+              "call_type": "phone_call",
+              "agent_id": "agent_1f6c7fcc87590d42dc19b0508c",
+              "agent_version": 4,
+              "agent_name": "AnalyticsFox- ezExtract.ai +1",
+              "retell_llm_dynamic_variables": {
+                "name": "Aniket",
+                "company": "",
+                "rowNumber": "2",
+                "email": "aniket.r@pixelodigital.com"
+              },
+              "custom_sip_headers": {
+                "X-RetellAI-Direction": "Outbound",
+                "X-RetellAI-CallId": "call_475be7dc98daa3b9a01bb2a5cd1",
+                "X-RetellAI-OrgId": "org_6qdsgRdFwWpLckDe",
+                "Route": "<sip:18.98.16.121;lr>"
+              },
+              "call_status": "ended",
+              "start_timestamp": 1770111235121,
+              "end_timestamp": 1770111300737,
+              "duration_ms": 65616,
+              "transcript": "User: Hello?\nAgent: Hi there, is this Aniket?\nUser: Yes.\nAgent: Hi this is Monika, an AI product expert from the ezExtract.ai team. I was researching something about your operations setup, would you be curious to know more?\nUser: Yes, sir.\nAgent: I noticed that your team handles a lot of operational or document-heavy workflows — is that right?\nUser: Yes.\nAgent: Great — instead of having teams manually read and type data from documents, teams use our services with their Loan operations systems so processing moves faster without manual entry.\n\nWould you be open to testing an AI document processing layer that extracts and structures data automatically?\nUser: Yes.\nAgent: Great! Would you like someone from our team to connect with you on a call within the next 30 minutes?\nUser: No. Not right now. Thank you.\nAgent: No \n",
+              "transcript_object": [
+                {
+                  "role": "user",
+                  "content": "Hello?",
+                  "words": [
+                    {
+                      "word": "Hello?",
+                      "start": 1.523,
+                      "end": 1.9229999999999998
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Hi there, is this Aniket?",
+                  "words": [
+                    {
+                      "word": "Hi ",
+                      "start": 3.339,
+                      "end": 3.49
+                    },
+                    {
+                      "word": "there, ",
+                      "start": 3.49,
+                      "end": 3.699
+                    },
+                    {
+                      "word": "is ",
+                      "start": 3.699,
+                      "end": 3.85
+                    },
+                    {
+                      "word": "this ",
+                      "start": 3.85,
+                      "end": 4.059
+                    },
+                    {
+                      "word": "Aniket?",
+                      "start": 4.059,
+                      "end": 4.837
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 1
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes.",
+                  "words": [
+                    {
+                      "word": "Yes.",
+                      "start": 5.803,
+                      "end": 6.123
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Hi this is Monika, an AI product expert from the ezExtract.ai team. I was researching something about your operations setup, would you be curious to know more?",
+                  "words": [
+                    {
+                      "word": "Hi ",
+                      "start": 7.891,
+                      "end": 8.089
+                    },
+                    {
+                      "word": "this ",
+                      "start": 8.089,
+                      "end": 8.263
+                    },
+                    {
+                      "word": "is ",
+                      "start": 8.263,
+                      "end": 8.402
+                    },
+                    {
+                      "word": "Monika, ",
+                      "start": 8.402,
+                      "end": 9.145
+                    },
+                    {
+                      "word": "an ",
+                      "start": 9.145,
+                      "end": 9.366
+                    },
+                    {
+                      "word": "AI ",
+                      "start": 9.366,
+                      "end": 9.656
+                    },
+                    {
+                      "word": "product ",
+                      "start": 9.656,
+                      "end": 10.109
+                    },
+                    {
+                      "word": "expert ",
+                      "start": 10.109,
+                      "end": 10.585
+                    },
+                    {
+                      "word": "from ",
+                      "start": 10.585,
+                      "end": 10.805
+                    },
+                    {
+                      "word": "the ",
+                      "start": 10.805,
+                      "end": 10.921
+                    },
+                    {
+                      "word": "ezExtract.ai ",
+                      "start": 10.921,
+                      "end": 11.815
+                    },
+                    {
+                      "word": "team.",
+                      "start": 11.815,
+                      "end": 12.28
+                    },
+                    {
+                      "word": " I ",
+                      "start": 13.301916748046875,
+                      "end": 13.440916748046876
+                    },
+                    {
+                      "word": "was ",
+                      "start": 13.440916748046876,
+                      "end": 13.602916748046875
+                    },
+                    {
+                      "word": "researching ",
+                      "start": 13.602916748046875,
+                      "end": 14.160916748046875
+                    },
+                    {
+                      "word": "something ",
+                      "start": 14.160916748046875,
+                      "end": 14.554916748046875
+                    },
+                    {
+                      "word": "about ",
+                      "start": 14.554916748046875,
+                      "end": 14.938916748046875
+                    },
+                    {
+                      "word": "your ",
+                      "start": 14.938916748046875,
+                      "end": 15.123916748046875
+                    },
+                    {
+                      "word": "operations ",
+                      "start": 15.123916748046875,
+                      "end": 15.634916748046875
+                    },
+                    {
+                      "word": "setup, ",
+                      "start": 15.634916748046875,
+                      "end": 16.412916748046875
+                    },
+                    {
+                      "word": "would ",
+                      "start": 16.412916748046875,
+                      "end": 16.644916748046874
+                    },
+                    {
+                      "word": "you ",
+                      "start": 16.644916748046874,
+                      "end": 16.760916748046874
+                    },
+                    {
+                      "word": "be ",
+                      "start": 16.760916748046874,
+                      "end": 16.865916748046875
+                    },
+                    {
+                      "word": "curious ",
+                      "start": 16.865916748046875,
+                      "end": 17.213916748046874
+                    },
+                    {
+                      "word": "to ",
+                      "start": 17.213916748046874,
+                      "end": 17.318916748046874
+                    },
+                    {
+                      "word": "know ",
+                      "start": 17.318916748046874,
+                      "end": 17.561916748046876
+                    },
+                    {
+                      "word": "more?",
+                      "start": 17.561916748046876,
+                      "end": 18.165916748046875
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 2
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes, sir.",
+                  "words": [
+                    {
+                      "word": "Yes, ",
+                      "start": 19.782999,
+                      "end": 20.183
+                    },
+                    {
+                      "word": "sir.",
+                      "start": 20.183,
+                      "end": 20.263
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "I noticed that your team handles a lot of operational or document-heavy workflows — is that right?",
+                  "words": [
+                    {
+                      "word": "I ",
+                      "start": 21.933,
+                      "end": 22.095
+                    },
+                    {
+                      "word": "noticed ",
+                      "start": 22.095,
+                      "end": 22.746
+                    },
+                    {
+                      "word": "that ",
+                      "start": 22.746,
+                      "end": 23.082
+                    },
+                    {
+                      "word": "your ",
+                      "start": 23.082,
+                      "end": 23.222
+                    },
+                    {
+                      "word": "team ",
+                      "start": 23.222,
+                      "end": 23.477
+                    },
+                    {
+                      "word": "handles ",
+                      "start": 23.477,
+                      "end": 23.872
+                    },
+                    {
+                      "word": "a ",
+                      "start": 23.872,
+                      "end": 23.953
+                    },
+                    {
+                      "word": "lot ",
+                      "start": 23.953,
+                      "end": 24.139
+                    },
+                    {
+                      "word": "of ",
+                      "start": 24.139,
+                      "end": 24.255
+                    },
+                    {
+                      "word": "operational ",
+                      "start": 24.255,
+                      "end": 25.172
+                    },
+                    {
+                      "word": "or ",
+                      "start": 25.172,
+                      "end": 25.416
+                    },
+                    {
+                      "word": "document-heavy ",
+                      "start": 25.416,
+                      "end": 26.217
+                    },
+                    {
+                      "word": "workflows ",
+                      "start": 26.217,
+                      "end": 26.844
+                    },
+                    {
+                      "word": "— ",
+                      "start": 26.844,
+                      "end": 27.343
+                    },
+                    {
+                      "word": "is ",
+                      "start": 27.343,
+                      "end": 27.54
+                    },
+                    {
+                      "word": "that ",
+                      "start": 27.54,
+                      "end": 28.121
+                    },
+                    {
+                      "word": "right?",
+                      "start": 28.120958251953127,
+                      "end": 28.120958251953127
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 3
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes.",
+                  "words": [
+                    {
+                      "word": "Yes.",
+                      "start": 29.612999,
+                      "end": 29.933
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Great — instead of having teams manually read and type data from documents, teams use our services with their Loan operations systems so processing moves faster without manual entry.\n\nWould you be open to testing an AI document processing layer that extracts and structures data automatically?",
+                  "words": [
+                    {
+                      "word": "Great ",
+                      "start": 32.024,
+                      "end": 32.43
+                    },
+                    {
+                      "word": "— ",
+                      "start": 32.43,
+                      "end": 32.988
+                    },
+                    {
+                      "word": "instead ",
+                      "start": 32.988,
+                      "end": 33.115
+                    },
+                    {
+                      "word": "of ",
+                      "start": 33.115,
+                      "end": 33.429
+                    },
+                    {
+                      "word": "having ",
+                      "start": 33.429,
+                      "end": 33.998
+                    },
+                    {
+                      "word": "teams ",
+                      "start": 33.998,
+                      "end": 34.567
+                    },
+                    {
+                      "word": "manually ",
+                      "start": 34.567,
+                      "end": 34.985
+                    },
+                    {
+                      "word": "read ",
+                      "start": 34.985,
+                      "end": 35.298
+                    },
+                    {
+                      "word": "and ",
+                      "start": 35.298,
+                      "end": 35.588
+                    },
+                    {
+                      "word": "type ",
+                      "start": 35.588,
+                      "end": 35.902
+                    },
+                    {
+                      "word": "data ",
+                      "start": 35.902,
+                      "end": 36.122
+                    },
+                    {
+                      "word": "from ",
+                      "start": 36.122,
+                      "end": 37.33
+                    },
+                    {
+                      "word": "documents, ",
+                      "start": 37.33,
+                      "end": 37.968
+                    },
+                    {
+                      "word": "teams ",
+                      "start": 37.968,
+                      "end": 38.201
+                    },
+                    {
+                      "word": "use ",
+                      "start": 38.201,
+                      "end": 38.351
+                    },
+                    {
+                      "word": "our ",
+                      "start": 38.351,
+                      "end": 38.978
+                    },
+                    {
+                      "word": "services ",
+                      "start": 38.978,
+                      "end": 39.187
+                    },
+                    {
+                      "word": "with ",
+                      "start": 39.187,
+                      "end": 39.385
+                    },
+                    {
+                      "word": "their ",
+                      "start": 39.385,
+                      "end": 39.652
+                    },
+                    {
+                      "word": "Loan ",
+                      "start": 39.652,
+                      "end": 40.232
+                    },
+                    {
+                      "word": "operations ",
+                      "start": 40.232,
+                      "end": 40.952
+                    },
+                    {
+                      "word": "systems ",
+                      "start": 40.952,
+                      "end": 41.161
+                    },
+                    {
+                      "word": "so ",
+                      "start": 41.161,
+                      "end": 41.707
+                    },
+                    {
+                      "word": "processing ",
+                      "start": 41.707,
+                      "end": 41.985
+                    },
+                    {
+                      "word": "moves ",
+                      "start": 41.985,
+                      "end": 42.334
+                    },
+                    {
+                      "word": "faster ",
+                      "start": 42.334,
+                      "end": 42.612
+                    },
+                    {
+                      "word": "without ",
+                      "start": 42.612,
+                      "end": 42.937
+                    },
+                    {
+                      "word": "manual ",
+                      "start": 42.937,
+                      "end": 43.622
+                    },
+                    {
+                      "word": "entry.",
+                      "start": 43.622,
+                      "end": 43.622416748046874
+                    },
+                    {
+                      "word": "\n\nWould ",
+                      "start": 43.66841674804687,
+                      "end": 43.91241674804687
+                    },
+                    {
+                      "word": "you ",
+                      "start": 43.91241674804687,
+                      "end": 44.02841674804687
+                    },
+                    {
+                      "word": "be ",
+                      "start": 44.02841674804687,
+                      "end": 44.16841674804687
+                    },
+                    {
+                      "word": "open ",
+                      "start": 44.16841674804687,
+                      "end": 44.52841674804687
+                    },
+                    {
+                      "word": "to ",
+                      "start": 44.52841674804687,
+                      "end": 44.667416748046875
+                    },
+                    {
+                      "word": "testing ",
+                      "start": 44.667416748046875,
+                      "end": 45.03841674804688
+                    },
+                    {
+                      "word": "an ",
+                      "start": 45.03841674804688,
+                      "end": 45.17841674804688
+                    },
+                    {
+                      "word": "AI ",
+                      "start": 45.17841674804688,
+                      "end": 45.42241674804688
+                    },
+                    {
+                      "word": "document ",
+                      "start": 45.42241674804688,
+                      "end": 45.874416748046876
+                    },
+                    {
+                      "word": "processing ",
+                      "start": 45.874416748046876,
+                      "end": 46.50141674804688
+                    },
+                    {
+                      "word": "layer ",
+                      "start": 46.50141674804688,
+                      "end": 47.268416748046874
+                    },
+                    {
+                      "word": "that ",
+                      "start": 47.268416748046874,
+                      "end": 47.61641674804687
+                    },
+                    {
+                      "word": "extracts ",
+                      "start": 47.61641674804687,
+                      "end": 48.429416748046876
+                    },
+                    {
+                      "word": "and ",
+                      "start": 48.429416748046876,
+                      "end": 48.61441674804688
+                    },
+                    {
+                      "word": "structures ",
+                      "start": 48.61441674804688,
+                      "end": 49.20641674804688
+                    },
+                    {
+                      "word": "data ",
+                      "start": 49.20641674804688,
+                      "end": 49.53141674804687
+                    },
+                    {
+                      "word": "automatically?",
+                      "start": 49.53141674804687,
+                      "end": 50.49541674804688
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 4
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes.",
+                  "words": [
+                    {
+                      "word": "Yes.",
+                      "start": 52.803,
+                      "end": 53.202997
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Great! Would you like someone from our team to connect with you on a call within the next 30 minutes?",
+                  "words": [
+                    {
+                      "word": "Great!",
+                      "start": 54.794,
+                      "end": 55.386
+                    },
+                    {
+                      "word": " Would ",
+                      "start": 55.398166748046876,
+                      "end": 55.59516674804688
+                    },
+                    {
+                      "word": "you ",
+                      "start": 55.59516674804688,
+                      "end": 55.72316674804687
+                    },
+                    {
+                      "word": "like ",
+                      "start": 55.72316674804687,
+                      "end": 55.908166748046874
+                    },
+                    {
+                      "word": "someone ",
+                      "start": 55.908166748046874,
+                      "end": 56.222166748046874
+                    },
+                    {
+                      "word": "from ",
+                      "start": 56.222166748046874,
+                      "end": 56.39616674804687
+                    },
+                    {
+                      "word": "our ",
+                      "start": 56.39616674804687,
+                      "end": 56.535166748046876
+                    },
+                    {
+                      "word": "team ",
+                      "start": 56.535166748046876,
+                      "end": 57.05816674804687
+                    },
+                    {
+                      "word": "to ",
+                      "start": 57.05816674804687,
+                      "end": 57.29016674804687
+                    },
+                    {
+                      "word": "connect ",
+                      "start": 57.29016674804687,
+                      "end": 57.615166748046875
+                    },
+                    {
+                      "word": "with ",
+                      "start": 57.615166748046875,
+                      "end": 57.77816674804688
+                    },
+                    {
+                      "word": "you ",
+                      "start": 57.77816674804688,
+                      "end": 57.917166748046874
+                    },
+                    {
+                      "word": "on ",
+                      "start": 57.917166748046874,
+                      "end": 58.02116674804687
+                    },
+                    {
+                      "word": "a ",
+                      "start": 58.02116674804687,
+                      "end": 58.14916674804687
+                    },
+                    {
+                      "word": "call ",
+                      "start": 58.14916674804687,
+                      "end": 58.81116674804687
+                    },
+                    {
+                      "word": "within ",
+                      "start": 58.81116674804687,
+                      "end": 59.22916674804687
+                    },
+                    {
+                      "word": "the ",
+                      "start": 59.22916674804687,
+                      "end": 59.34516674804688
+                    },
+                    {
+                      "word": "next ",
+                      "start": 59.34516674804688,
+                      "end": 59.58916674804688
+                    },
+                    {
+                      "word": "30 ",
+                      "start": 59.58916674804688,
+                      "end": 59.926166748046874
+                    },
+                    {
+                      "word": "minutes?",
+                      "start": 59.926166748046874,
+                      "end": 60.587166748046876
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 5
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "No. Not right now. Thank you.",
+                  "words": [
+                    {
+                      "word": "No. ",
+                      "start": 62.263,
+                      "end": 62.582998
+                    },
+                    {
+                      "word": "Not ",
+                      "start": 62.582998,
+                      "end": 62.823
+                    },
+                    {
+                      "word": "right ",
+                      "start": 62.823,
+                      "end": 63.062998
+                    },
+                    {
+                      "word": "now. ",
+                      "start": 63.062998,
+                      "end": 63.382997
+                    },
+                    {
+                      "word": "Thank ",
+                      "start": 63.382997,
+                      "end": 63.463
+                    },
+                    {
+                      "word": "you.",
+                      "start": 63.463,
+                      "end": 63.623
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "No ",
+                  "words": [
+                    {
+                      "word": "No ",
+                      "start": 64.771,
+                      "end": 64.969
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 6
+                  }
+                }
+              ],
+              "transcript_with_tool_calls": [
+                {
+                  "role": "user",
+                  "content": "Hello?",
+                  "words": [
+                    {
+                      "word": "Hello?",
+                      "start": 1.523,
+                      "end": 1.9229999999999998
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Hi there, is this Aniket?",
+                  "words": [
+                    {
+                      "word": "Hi ",
+                      "start": 3.339,
+                      "end": 3.49
+                    },
+                    {
+                      "word": "there, ",
+                      "start": 3.49,
+                      "end": 3.699
+                    },
+                    {
+                      "word": "is ",
+                      "start": 3.699,
+                      "end": 3.85
+                    },
+                    {
+                      "word": "this ",
+                      "start": 3.85,
+                      "end": 4.059
+                    },
+                    {
+                      "word": "Aniket?",
+                      "start": 4.059,
+                      "end": 4.837
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 1
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes.",
+                  "words": [
+                    {
+                      "word": "Yes.",
+                      "start": 5.803,
+                      "end": 6.123
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Hi this is Monika, an AI product expert from the ezExtract.ai team. I was researching something about your operations setup, would you be curious to know more?",
+                  "words": [
+                    {
+                      "word": "Hi ",
+                      "start": 7.891,
+                      "end": 8.089
+                    },
+                    {
+                      "word": "this ",
+                      "start": 8.089,
+                      "end": 8.263
+                    },
+                    {
+                      "word": "is ",
+                      "start": 8.263,
+                      "end": 8.402
+                    },
+                    {
+                      "word": "Monika, ",
+                      "start": 8.402,
+                      "end": 9.145
+                    },
+                    {
+                      "word": "an ",
+                      "start": 9.145,
+                      "end": 9.366
+                    },
+                    {
+                      "word": "AI ",
+                      "start": 9.366,
+                      "end": 9.656
+                    },
+                    {
+                      "word": "product ",
+                      "start": 9.656,
+                      "end": 10.109
+                    },
+                    {
+                      "word": "expert ",
+                      "start": 10.109,
+                      "end": 10.585
+                    },
+                    {
+                      "word": "from ",
+                      "start": 10.585,
+                      "end": 10.805
+                    },
+                    {
+                      "word": "the ",
+                      "start": 10.805,
+                      "end": 10.921
+                    },
+                    {
+                      "word": "ezExtract.ai ",
+                      "start": 10.921,
+                      "end": 11.815
+                    },
+                    {
+                      "word": "team.",
+                      "start": 11.815,
+                      "end": 12.28
+                    },
+                    {
+                      "word": " I ",
+                      "start": 13.301916748046875,
+                      "end": 13.440916748046876
+                    },
+                    {
+                      "word": "was ",
+                      "start": 13.440916748046876,
+                      "end": 13.602916748046875
+                    },
+                    {
+                      "word": "researching ",
+                      "start": 13.602916748046875,
+                      "end": 14.160916748046875
+                    },
+                    {
+                      "word": "something ",
+                      "start": 14.160916748046875,
+                      "end": 14.554916748046875
+                    },
+                    {
+                      "word": "about ",
+                      "start": 14.554916748046875,
+                      "end": 14.938916748046875
+                    },
+                    {
+                      "word": "your ",
+                      "start": 14.938916748046875,
+                      "end": 15.123916748046875
+                    },
+                    {
+                      "word": "operations ",
+                      "start": 15.123916748046875,
+                      "end": 15.634916748046875
+                    },
+                    {
+                      "word": "setup, ",
+                      "start": 15.634916748046875,
+                      "end": 16.412916748046875
+                    },
+                    {
+                      "word": "would ",
+                      "start": 16.412916748046875,
+                      "end": 16.644916748046874
+                    },
+                    {
+                      "word": "you ",
+                      "start": 16.644916748046874,
+                      "end": 16.760916748046874
+                    },
+                    {
+                      "word": "be ",
+                      "start": 16.760916748046874,
+                      "end": 16.865916748046875
+                    },
+                    {
+                      "word": "curious ",
+                      "start": 16.865916748046875,
+                      "end": 17.213916748046874
+                    },
+                    {
+                      "word": "to ",
+                      "start": 17.213916748046874,
+                      "end": 17.318916748046874
+                    },
+                    {
+                      "word": "know ",
+                      "start": 17.318916748046874,
+                      "end": 17.561916748046876
+                    },
+                    {
+                      "word": "more?",
+                      "start": 17.561916748046876,
+                      "end": 18.165916748046875
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 2
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes, sir.",
+                  "words": [
+                    {
+                      "word": "Yes, ",
+                      "start": 19.782999,
+                      "end": 20.183
+                    },
+                    {
+                      "word": "sir.",
+                      "start": 20.183,
+                      "end": 20.263
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "I noticed that your team handles a lot of operational or document-heavy workflows — is that right?",
+                  "words": [
+                    {
+                      "word": "I ",
+                      "start": 21.933,
+                      "end": 22.095
+                    },
+                    {
+                      "word": "noticed ",
+                      "start": 22.095,
+                      "end": 22.746
+                    },
+                    {
+                      "word": "that ",
+                      "start": 22.746,
+                      "end": 23.082
+                    },
+                    {
+                      "word": "your ",
+                      "start": 23.082,
+                      "end": 23.222
+                    },
+                    {
+                      "word": "team ",
+                      "start": 23.222,
+                      "end": 23.477
+                    },
+                    {
+                      "word": "handles ",
+                      "start": 23.477,
+                      "end": 23.872
+                    },
+                    {
+                      "word": "a ",
+                      "start": 23.872,
+                      "end": 23.953
+                    },
+                    {
+                      "word": "lot ",
+                      "start": 23.953,
+                      "end": 24.139
+                    },
+                    {
+                      "word": "of ",
+                      "start": 24.139,
+                      "end": 24.255
+                    },
+                    {
+                      "word": "operational ",
+                      "start": 24.255,
+                      "end": 25.172
+                    },
+                    {
+                      "word": "or ",
+                      "start": 25.172,
+                      "end": 25.416
+                    },
+                    {
+                      "word": "document-heavy ",
+                      "start": 25.416,
+                      "end": 26.217
+                    },
+                    {
+                      "word": "workflows ",
+                      "start": 26.217,
+                      "end": 26.844
+                    },
+                    {
+                      "word": "— ",
+                      "start": 26.844,
+                      "end": 27.343
+                    },
+                    {
+                      "word": "is ",
+                      "start": 27.343,
+                      "end": 27.54
+                    },
+                    {
+                      "word": "that ",
+                      "start": 27.54,
+                      "end": 28.121
+                    },
+                    {
+                      "word": "right?",
+                      "start": 28.120958251953127,
+                      "end": 28.120958251953127
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 3
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes.",
+                  "words": [
+                    {
+                      "word": "Yes.",
+                      "start": 29.612999,
+                      "end": 29.933
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Great — instead of having teams manually read and type data from documents, teams use our services with their Loan operations systems so processing moves faster without manual entry.\n\nWould you be open to testing an AI document processing layer that extracts and structures data automatically?",
+                  "words": [
+                    {
+                      "word": "Great ",
+                      "start": 32.024,
+                      "end": 32.43
+                    },
+                    {
+                      "word": "— ",
+                      "start": 32.43,
+                      "end": 32.988
+                    },
+                    {
+                      "word": "instead ",
+                      "start": 32.988,
+                      "end": 33.115
+                    },
+                    {
+                      "word": "of ",
+                      "start": 33.115,
+                      "end": 33.429
+                    },
+                    {
+                      "word": "having ",
+                      "start": 33.429,
+                      "end": 33.998
+                    },
+                    {
+                      "word": "teams ",
+                      "start": 33.998,
+                      "end": 34.567
+                    },
+                    {
+                      "word": "manually ",
+                      "start": 34.567,
+                      "end": 34.985
+                    },
+                    {
+                      "word": "read ",
+                      "start": 34.985,
+                      "end": 35.298
+                    },
+                    {
+                      "word": "and ",
+                      "start": 35.298,
+                      "end": 35.588
+                    },
+                    {
+                      "word": "type ",
+                      "start": 35.588,
+                      "end": 35.902
+                    },
+                    {
+                      "word": "data ",
+                      "start": 35.902,
+                      "end": 36.122
+                    },
+                    {
+                      "word": "from ",
+                      "start": 36.122,
+                      "end": 37.33
+                    },
+                    {
+                      "word": "documents, ",
+                      "start": 37.33,
+                      "end": 37.968
+                    },
+                    {
+                      "word": "teams ",
+                      "start": 37.968,
+                      "end": 38.201
+                    },
+                    {
+                      "word": "use ",
+                      "start": 38.201,
+                      "end": 38.351
+                    },
+                    {
+                      "word": "our ",
+                      "start": 38.351,
+                      "end": 38.978
+                    },
+                    {
+                      "word": "services ",
+                      "start": 38.978,
+                      "end": 39.187
+                    },
+                    {
+                      "word": "with ",
+                      "start": 39.187,
+                      "end": 39.385
+                    },
+                    {
+                      "word": "their ",
+                      "start": 39.385,
+                      "end": 39.652
+                    },
+                    {
+                      "word": "Loan ",
+                      "start": 39.652,
+                      "end": 40.232
+                    },
+                    {
+                      "word": "operations ",
+                      "start": 40.232,
+                      "end": 40.952
+                    },
+                    {
+                      "word": "systems ",
+                      "start": 40.952,
+                      "end": 41.161
+                    },
+                    {
+                      "word": "so ",
+                      "start": 41.161,
+                      "end": 41.707
+                    },
+                    {
+                      "word": "processing ",
+                      "start": 41.707,
+                      "end": 41.985
+                    },
+                    {
+                      "word": "moves ",
+                      "start": 41.985,
+                      "end": 42.334
+                    },
+                    {
+                      "word": "faster ",
+                      "start": 42.334,
+                      "end": 42.612
+                    },
+                    {
+                      "word": "without ",
+                      "start": 42.612,
+                      "end": 42.937
+                    },
+                    {
+                      "word": "manual ",
+                      "start": 42.937,
+                      "end": 43.622
+                    },
+                    {
+                      "word": "entry.",
+                      "start": 43.622,
+                      "end": 43.622416748046874
+                    },
+                    {
+                      "word": "\n\nWould ",
+                      "start": 43.66841674804687,
+                      "end": 43.91241674804687
+                    },
+                    {
+                      "word": "you ",
+                      "start": 43.91241674804687,
+                      "end": 44.02841674804687
+                    },
+                    {
+                      "word": "be ",
+                      "start": 44.02841674804687,
+                      "end": 44.16841674804687
+                    },
+                    {
+                      "word": "open ",
+                      "start": 44.16841674804687,
+                      "end": 44.52841674804687
+                    },
+                    {
+                      "word": "to ",
+                      "start": 44.52841674804687,
+                      "end": 44.667416748046875
+                    },
+                    {
+                      "word": "testing ",
+                      "start": 44.667416748046875,
+                      "end": 45.03841674804688
+                    },
+                    {
+                      "word": "an ",
+                      "start": 45.03841674804688,
+                      "end": 45.17841674804688
+                    },
+                    {
+                      "word": "AI ",
+                      "start": 45.17841674804688,
+                      "end": 45.42241674804688
+                    },
+                    {
+                      "word": "document ",
+                      "start": 45.42241674804688,
+                      "end": 45.874416748046876
+                    },
+                    {
+                      "word": "processing ",
+                      "start": 45.874416748046876,
+                      "end": 46.50141674804688
+                    },
+                    {
+                      "word": "layer ",
+                      "start": 46.50141674804688,
+                      "end": 47.268416748046874
+                    },
+                    {
+                      "word": "that ",
+                      "start": 47.268416748046874,
+                      "end": 47.61641674804687
+                    },
+                    {
+                      "word": "extracts ",
+                      "start": 47.61641674804687,
+                      "end": 48.429416748046876
+                    },
+                    {
+                      "word": "and ",
+                      "start": 48.429416748046876,
+                      "end": 48.61441674804688
+                    },
+                    {
+                      "word": "structures ",
+                      "start": 48.61441674804688,
+                      "end": 49.20641674804688
+                    },
+                    {
+                      "word": "data ",
+                      "start": 49.20641674804688,
+                      "end": 49.53141674804687
+                    },
+                    {
+                      "word": "automatically?",
+                      "start": 49.53141674804687,
+                      "end": 50.49541674804688
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 4
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "Yes.",
+                  "words": [
+                    {
+                      "word": "Yes.",
+                      "start": 52.803,
+                      "end": 53.202997
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "Great! Would you like someone from our team to connect with you on a call within the next 30 minutes?",
+                  "words": [
+                    {
+                      "word": "Great!",
+                      "start": 54.794,
+                      "end": 55.386
+                    },
+                    {
+                      "word": " Would ",
+                      "start": 55.398166748046876,
+                      "end": 55.59516674804688
+                    },
+                    {
+                      "word": "you ",
+                      "start": 55.59516674804688,
+                      "end": 55.72316674804687
+                    },
+                    {
+                      "word": "like ",
+                      "start": 55.72316674804687,
+                      "end": 55.908166748046874
+                    },
+                    {
+                      "word": "someone ",
+                      "start": 55.908166748046874,
+                      "end": 56.222166748046874
+                    },
+                    {
+                      "word": "from ",
+                      "start": 56.222166748046874,
+                      "end": 56.39616674804687
+                    },
+                    {
+                      "word": "our ",
+                      "start": 56.39616674804687,
+                      "end": 56.535166748046876
+                    },
+                    {
+                      "word": "team ",
+                      "start": 56.535166748046876,
+                      "end": 57.05816674804687
+                    },
+                    {
+                      "word": "to ",
+                      "start": 57.05816674804687,
+                      "end": 57.29016674804687
+                    },
+                    {
+                      "word": "connect ",
+                      "start": 57.29016674804687,
+                      "end": 57.615166748046875
+                    },
+                    {
+                      "word": "with ",
+                      "start": 57.615166748046875,
+                      "end": 57.77816674804688
+                    },
+                    {
+                      "word": "you ",
+                      "start": 57.77816674804688,
+                      "end": 57.917166748046874
+                    },
+                    {
+                      "word": "on ",
+                      "start": 57.917166748046874,
+                      "end": 58.02116674804687
+                    },
+                    {
+                      "word": "a ",
+                      "start": 58.02116674804687,
+                      "end": 58.14916674804687
+                    },
+                    {
+                      "word": "call ",
+                      "start": 58.14916674804687,
+                      "end": 58.81116674804687
+                    },
+                    {
+                      "word": "within ",
+                      "start": 58.81116674804687,
+                      "end": 59.22916674804687
+                    },
+                    {
+                      "word": "the ",
+                      "start": 59.22916674804687,
+                      "end": 59.34516674804688
+                    },
+                    {
+                      "word": "next ",
+                      "start": 59.34516674804688,
+                      "end": 59.58916674804688
+                    },
+                    {
+                      "word": "30 ",
+                      "start": 59.58916674804688,
+                      "end": 59.926166748046874
+                    },
+                    {
+                      "word": "minutes?",
+                      "start": 59.926166748046874,
+                      "end": 60.587166748046876
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 5
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "No. Not right now. Thank you.",
+                  "words": [
+                    {
+                      "word": "No. ",
+                      "start": 62.263,
+                      "end": 62.582998
+                    },
+                    {
+                      "word": "Not ",
+                      "start": 62.582998,
+                      "end": 62.823
+                    },
+                    {
+                      "word": "right ",
+                      "start": 62.823,
+                      "end": 63.062998
+                    },
+                    {
+                      "word": "now. ",
+                      "start": 63.062998,
+                      "end": 63.382997
+                    },
+                    {
+                      "word": "Thank ",
+                      "start": 63.382997,
+                      "end": 63.463
+                    },
+                    {
+                      "word": "you.",
+                      "start": 63.463,
+                      "end": 63.623
+                    }
+                  ]
+                },
+                {
+                  "role": "agent",
+                  "content": "No ",
+                  "words": [
+                    {
+                      "word": "No ",
+                      "start": 64.771,
+                      "end": 64.969
+                    }
+                  ],
+                  "metadata": {
+                    "response_id": 6
+                  }
+                }
+              ],
+              "knowledge_base_retrieved_contents_url": "https://dxc03zgurdly9.cloudfront.net/2a9f94318a2a8ba65e6fb56fec399dc9714bb75ce0ccf9161215edca74c95007/knowledge_base_retrieved_contents.json",
+              "recording_url": "https://dxc03zgurdly9.cloudfront.net/2a9f94318a2a8ba65e6fb56fec399dc9714bb75ce0ccf9161215edca74c95007/recording.wav",
+              "recording_multi_channel_url": "https://dxc03zgurdly9.cloudfront.net/2a9f94318a2a8ba65e6fb56fec399dc9714bb75ce0ccf9161215edca74c95007/recording_multichannel.wav",
+              "public_log_url": "https://dxc03zgurdly9.cloudfront.net/2a9f94318a2a8ba65e6fb56fec399dc9714bb75ce0ccf9161215edca74c95007/public.log",
+              "disconnection_reason": "user_hangup",
+              "latency": {
+                "llm": {
+                  "p50": 443.5,
+                  "p90": 504,
+                  "p95": 512,
+                  "p99": 518.4,
+                  "min": 402,
+                  "max": 520,
+                  "num": 6,
+                  "values": [
+                    403,
+                    488,
+                    444,
+                    520,
+                    443,
+                    402
+                  ]
+                },
+                "e2e": {
+                  "p50": 1584.00146484375,
+                  "p90": 1860,
+                  "p95": 1946.5,
+                  "p99": 2015.7,
+                  "min": 1102,
+                  "max": 2033,
+                  "num": 6,
+                  "values": [
+                    1335,
+                    1687,
+                    1635,
+                    2033,
+                    1533.0029296875,
+                    1102
+                  ]
+                },
+                "tts": {
+                  "p50": 327.5,
+                  "p90": 510.5,
+                  "p95": 553.25,
+                  "p99": 587.45,
+                  "min": 220,
+                  "max": 596,
+                  "num": 6,
+                  "values": [
+                    240,
+                    425,
+                    415,
+                    596,
+                    220,
+                    224
+                  ]
+                },
+                "knowledge_base": {
+                  "p50": 229,
+                  "p90": 258.5,
+                  "p95": 258.75,
+                  "p99": 258.95,
+                  "min": 86,
+                  "max": 259,
+                  "num": 6,
+                  "values": [
+                    86,
+                    123,
+                    221,
+                    258,
+                    237,
+                    259
+                  ]
+                },
+                "asr": {
+                  "p50": 90.00025000000096,
+                  "p90": 110.00014999999885,
+                  "p95": 110.00032499999857,
+                  "p99": 110.00046499999834,
+                  "min": 70.00050000000192,
+                  "max": 110.00049999999828,
+                  "num": 8,
+                  "values": [
+                    90,
+                    80,
+                    109.99999999999909,
+                    109.9992999999995,
+                    110.00049999999828,
+                    89.99679999999353,
+                    90.00050000000192,
+                    70.00050000000192
+                  ]
+                }
+              },
+              "metadata": {
+                "resume_url": "https://prathamprospectoo.app.n8n.cloud/webhook-waiting/6416",
+                "row_number": "2"
+              },
+              "call_cost": {
+                "product_costs": [
+                  {
+                    "product": "elevenlabs_tts",
+                    "unit_price": 0.1166667,
+                    "cost": 7.7
+                  },
+                  {
+                    "product": "gpt_4_1_high_priority",
+                    "unit_price": 0.1125,
+                    "cost": 7.425
+                  },
+                  {
+                    "product": "india_twilio_telephony",
+                    "unit_price": 0.25,
+                    "cost": 16.5
+                  },
+                  {
+                    "product": "knowledge_base_usage",
+                    "unit_price": 0.0083333,
+                    "cost": 0.55
+                  }
+                ],
+                "total_duration_seconds": 66,
+                "total_duration_unit_price": 0.4875,
+                "combined_cost": 32.175
+              },
+              "call_analysis": {
+                "call_summary": "The agent introduced an AI product for document processing to Aniket, who expressed interest but declined an immediate follow-up call. The conversation ended with the user politely refusing a call within the next 30 minutes.",
+                "in_voicemail": false,
+                "user_sentiment": "Positive",
+                "call_successful": true,
+                "custom_analysis_data": {
+                  "Status": "Interested",
+                  "Notes": "User showed interest in the product but declined an immediate follow-up call."
+                }
+              },
+              "data_storage_setting": "everything",
+              "opt_in_signed_url": false,
+              "llm_token_usage": {
+                "values": [
+                  1344,
+                  1360,
+                  1841,
+                  1819,
+                  1876,
+                  1526
+                ],
+                "average": 1627.6666666666667,
+                "num_requests": 6
+              },
+              "tool_calls": [],
+              "from_number": "+18577760765",
+              "to_number": "+919321555772",
+              "direction": "outbound",
+              "telephony_identifier": {
+                "twilio_call_sid": "CA255e940987d18053fa80daec57fa9b63"
+              }
+            }
+          },
+          "webhookUrl": "https://prathamprospectoo.app.n8n.cloud/webhook/Anfx-plusone",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Notify Outbound Flow (Resume/Unblock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Notify Outbound Flow (Resume/Unblock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Notify Outbound Flow (Resume/Unblock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "Notify Outbound Flow (Resume/Unblock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields8": {
+      "main": [
+        [
+          {
+            "node": "Notify Outbound Flow (Resume/Unblock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields9": {
+      "main": [
+        [
+          {
+            "node": "Send a message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Classifier: Outcome",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retell Webhook In": {
+      "main": [
+        [
+          {
+            "node": "Gate: Only call_analyzed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: Only call_analyzed": {
+      "main": [
+        [
+          {
+            "node": "ACK Retell 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ACK Retell Ignored Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ACK Retell 200 OK": {
+      "main": [
+        [
+          {
+            "node": "AI Classifier: Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Classifier: Outcome": {
+      "main": [
+        [
+          {
+            "node": "Parse Classifier + Pull Webhook Vars",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Classifier + Pull Webhook Vars": {
+      "main": [
+        [
+          {
+            "node": "Normalize Call Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Call Context": {
+      "main": [
+        [
+          {
+            "node": "Gate: Has call_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: Has call_id": {
+      "main": [
+        [
+          {
+            "node": "Retell API: Get Call Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retell API: Get Call Details": {
+      "main": [
+        [
+          {
+            "node": "Merge Retell Data + AI Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Retell Data + AI Outcome": {
+      "main": [
+        [
+          {
+            "node": "Fetch Row for Dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead Row (Final Call Outcome)": {
+      "main": [
+        [
+          {
+            "node": "Prepare Notification Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Notification Payload": {
+      "main": [
+        [
+          {
+            "node": "Route by Call Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Call Outcome": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Row for Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Gate: Skip if Already Completed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: Skip if Already Completed": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Update Lead Row (Final Call Outcome)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message4": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message5": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message6": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "1b17f822-999c-4de7-8f3c-e6a04edaef9b",
+  "meta": {
+    "instanceId": "ca26e30c44d363c4b18dc237e1908b598ee8fc3c187ed08f97ae1bd9eae02b36"
+  },
+  "id": "joTxdNPfy7xmzC1bGBH8j",
+  "tags": []
+}

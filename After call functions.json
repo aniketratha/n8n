@@ -1,0 +1,637 @@
+{
+  "name": "Anfx +1 trial outbound",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0",
+          "mode": "list",
+          "cachedResultName": "prospect list for updated prompt",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1812191114,
+          "mode": "list",
+          "cachedResultName": "Anfx +1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit#gid=1812191114"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2912,
+        576
+      ],
+      "id": "3948e551-2f6a-4361-8392-bd723369e228",
+      "name": "Get row(s) in sheet1",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "r2HOEmkPb0LXamut",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "459bcb40-6f9a-469f-89c3-bf811c1c89e5",
+              "leftValue": "={{$json[\"Phone Number\"]}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2896,
+        800
+      ],
+      "id": "14000a50-9ec9-4f19-b2b2-01e673d9df1d",
+      "name": "If1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "996d9e96-df44-4dcf-91e1-01031c8c4aa8",
+              "name": "call_id",
+              "value": "={{ $json.call_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "112bb18b-d01d-4cf6-9c68-659b26b4e46d",
+              "name": "rowNumber",
+              "value": "={{ $json.rowNumber || $json.row_number || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "72c523cd-2799-42f6-99d0-d0400f578822",
+              "name": "pollCount",
+              "value": "={{ $json.pollCount ?? 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "08af0c93-def8-47f3-9133-3a5cd6d0dfec",
+              "name": "maxPolls",
+              "value": "={{ $json.maxPolls ?? 36 }}",
+              "type": "string"
+            },
+            {
+              "id": "6dcef738-c89b-459d-a41e-a03c6edfd6b8",
+              "name": "phone_e164",
+              "value": "={{ $json.phone_e164 || $json['Phone Number'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "e0a66afb-b439-49d4-9575-1fb00e5ab56b",
+              "name": "lead_name",
+              "value": "={{ $json.lead_name || $json.Name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "75e338ea-d08b-4c7a-acf4-6e9894767ee6",
+              "name": "lead_company",
+              "value": "={{ $json.lead_company || $json.Company || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "548b829b-1c8f-49f7-8d61-5be2bcedbb5a",
+              "name": "Email",
+              "value": "={{ $json.lead_email || $json.Email || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2592,
+        1024
+      ],
+      "id": "b915e971-5f5b-4a16-b983-bd11d498cd4d",
+      "name": "Carry context1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a30623e-41c9-48aa-af2a-5f50d7ae4107",
+              "name": "phone_e164",
+              "value": "={{ ($json['Phone Number'] ?? '').toString().replace(/\\D+/g,'') }}",
+              "type": "string"
+            },
+            {
+              "id": "9c12da8a-b7d0-408f-855f-4974b399eb04",
+              "name": "lead_name",
+              "value": "={{ JSON.parse($json['currentItem'])['Name'] ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "12156f96-3858-4de3-8df7-254600a60f22",
+              "name": "lead_company",
+              "value": "={{ JSON.parse($json['currentItem'])['Company'] ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "1d50b09f-fc7d-4f7e-bb34-040f8ae21df4",
+              "name": "=rowNumber",
+              "value": "={{ $json['rowNumber'] || $json['RowNumber'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "b85adfef-c5db-4995-98ff-deb03af188de",
+              "name": "pollCount",
+              "value": "=0",
+              "type": "number"
+            },
+            {
+              "id": "3aeac087-490c-4b49-aeac-d11e055c8768",
+              "name": "maxPolls",
+              "value": "=36",
+              "type": "number"
+            },
+            {
+              "id": "997b4c83-ba16-41cd-94f7-2664d02a9ac8",
+              "name": "lead_email",
+              "value": "={{ JSON.parse($json['currentItem'])['Email'] ?? '' }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3136,
+        784
+      ],
+      "id": "94a6d2c4-7791-44c8-bfcd-cf108bbf584c",
+      "name": "Prepare lead1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.retellai.com/v2/create-phone-call",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer key_ed2905d3a25b2093d1bf96a82a53"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\nJSON.stringify({\n  from_number: '+13158182320',\n  to_number: '+' + $json.phone_e164,\n  retell_llm_dynamic_variables: {\n    name: $json.lead_name,\n    company: $json.lead_company,\n    rowNumber: $json.rowNumber,\n    email: $json.Email?.trim()   // ✅ pass email forward\n  },\n  metadata: {\n    row_number: $json.rowNumber,\n    resume_url: $execution.resumeUrl\n  }\n})\n}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2784,
+        1024
+      ],
+      "id": "1180ca69-694a-464f-9d1d-70a225d46a35",
+      "name": "Retell: create call1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3216,
+        1024
+      ],
+      "id": "0224f586-c940-4f6e-8f55-7ffa34f04457",
+      "name": "Wait1",
+      "webhookId": "ce4717d8-8e5c-4aed-a9f3-33d971bdf360"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "46c1d31e-fa30-4313-b1ea-ddaff6dfdf22",
+              "name": "currentItem",
+              "value": "={{$json}}",
+              "type": "string"
+            },
+            {
+              "id": "9ba3135f-afae-4712-aab3-b2ff9bb15bb5",
+              "name": "Phone Number",
+              "value": "={{$json[\"Phone Number\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "c398fd67-18fb-4131-8d80-9b670f404850",
+              "name": "rowNumber",
+              "value": "={{$json.row_number}}",
+              "type": "string"
+            },
+            {
+              "id": "0069af49-04a2-44c6-bf88-6ae38ad75c80",
+              "name": "Status",
+              "value": "={{$json.Status}}",
+              "type": "string"
+            },
+            {
+              "id": "3a103b67-1f0b-4b11-b66e-31bb45c925ca",
+              "name": "Email",
+              "value": "={{$json.Email}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2704,
+        800
+      ],
+      "id": "038dd6b4-2c57-4e1f-863c-c2df756a1ec3",
+      "name": "Debug Current Item1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 11 6 2 *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2688,
+        576
+      ],
+      "id": "73f95e0d-1a90-4eb3-b974-dbc39dd432e8",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0",
+          "mode": "list",
+          "cachedResultName": "prospect list for updated prompt",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1812191114,
+          "mode": "list",
+          "cachedResultName": "Anfx +1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1S3eV71Rj2SlBXKUCn9iav2YgS86XJASrNJUNGp66Ts0/edit#gid=1812191114"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.retell_llm_dynamic_variables.rowNumber }}",
+            "Resume URL": "={{ $json.metadata.resume_url }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Resume URL",
+              "displayName": "Resume URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "provided email",
+              "displayName": "provided email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Call_Completed",
+              "displayName": "Call_Completed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recording URL",
+              "displayName": "Recording URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2992,
+        1024
+      ],
+      "id": "291926f5-1909-48ce-a575-7f8cd6220410",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "r2HOEmkPb0LXamut",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 720,
+        "width": 896,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2512,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "22d7f0f0-3689-46c7-a51f-ba0a29bebcfd",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3120,
+        576
+      ],
+      "id": "9d386c0e-08d5-4fbb-8979-b03b7411628e",
+      "name": "Loop Over Items"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Prepare lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Carry context1": {
+      "main": [
+        [
+          {
+            "node": "Retell: create call1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare lead1": {
+      "main": [
+        [
+          {
+            "node": "Carry context1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retell: create call1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Debug Current Item1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Debug Current Item1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "6294cc5a-44c5-462e-a3c9-7e798817d2fa",
+  "meta": {
+    "instanceId": "ca26e30c44d363c4b18dc237e1908b598ee8fc3c187ed08f97ae1bd9eae02b36"
+  },
+  "id": "1hP22cUvDLeAnTjAq31lq",
+  "tags": []
+}
